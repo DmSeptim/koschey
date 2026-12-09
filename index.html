@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Тайный облик Кощея</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: #111;
@@ -21,32 +19,15 @@
       min-height: 100vh;
     }
 
-    h1 {
-      font-size: 1.4rem;
-      margin: 5px 0;
-      color: #fff;
-    }
+    h1 { font-size: 1.4rem; margin: 5px 0; color: #fff; }
+    #msg { color: #d4af37; font-weight: 600; font-size: 0.95rem; min-height: 24px; margin-bottom: 4px; padding: 0 10px; }
+    .status-bar { font-size: 0.85rem; color: #aaa; margin-bottom: 10px; }
 
-    #msg {
-      color: #d4af37;
-      font-weight: 600;
-      font-size: 0.95rem;
-      min-height: 22px;
-      margin-bottom: 4px;
-    }
-
-    .status-bar {
-      font-size: 0.85rem;
-      color: #aaa;
-      margin-bottom: 10px;
-    }
-
-    /* ВЕРТИКАЛЬНАЯ СЦЕНА ПОД ТЕЛЕФОН */
     .stage {
       position: relative;
       width: 100%;
       max-width: 380px;
-      height: 56vh; /* Занимает чуть больше половины высоты экрана */
+      height: 56vh;
       min-height: 360px;
       max-height: 520px;
       margin: 0 auto;
@@ -58,24 +39,21 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      transition: transform 0.6s ease, filter 0.5s ease;
     }
 
-    /* Обертка, которая приближает горизонтальную картинку, убирая пустые края */
     .zoom-box {
       position: relative;
       height: 100%;
-      aspect-ratio: 1024 / 683; /* Сохраняем исходные пропорции файла */
-      transform: scale(1.02); /* Чуть увеличиваем, чтобы убрать зазоры */
+      aspect-ratio: 1024 / 683;
+      transform: scale(1.02);
       flex-shrink: 0;
     }
 
-    /* Базовый стиль для каждого слоя-картинки */
     .part {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
       object-fit: contain;
       mix-blend-mode: multiply;
       opacity: 0.08;
@@ -84,92 +62,53 @@
       pointer-events: none;
     }
 
-    .part.found {
-      opacity: 1;
-      filter: grayscale(0%);
-    }
+    .part.found { opacity: 1; filter: grayscale(0%); }
 
-    /* --- НАРЕЗКА КАРТИНКИ НА ЧАСТИ И ТОЧКИ ВРАЩЕНИЯ --- */
-    #part-legs {
-      clip-path: polygon(32% 68%, 63% 68%, 63% 100%, 32% 100%);
-    }
+    #part-legs { clip-path: polygon(32% 68%, 63% 68%, 63% 100%, 32% 100%); }
+    #part-body { clip-path: polygon(36% 18%, 62% 18%, 63% 70%, 33% 70%); transform-origin: 48% 45%; }
+    #part-staff { clip-path: polygon(20% 0%, 38% 0%, 38% 100%, 20% 100%); transform-origin: 38% 28%; }
+    #part-sword { clip-path: polygon(61% 20%, 76% 20%, 76% 100%, 61% 100%); transform-origin: 60% 28%; }
+    #part-head { clip-path: polygon(42% 0%, 55% 0%, 55% 24%, 42% 24%); transform-origin: 48% 20%; }
 
-    #part-body {
-      clip-path: polygon(36% 18%, 62% 18%, 63% 70%, 33% 70%);
-      transform-origin: 48% 45%;
-    }
-
-    #part-staff {
-      clip-path: polygon(20% 0%, 38% 0%, 38% 100%, 20% 100%);
-      transform-origin: 38% 28%;
-    }
-
-    #part-sword {
-      clip-path: polygon(61% 20%, 76% 20%, 76% 100%, 61% 100%);
-      transform-origin: 60% 28%;
-    }
-
-    #part-head {
-      clip-path: polygon(42% 0%, 55% 0%, 55% 24%, 42% 24%);
-      transform-origin: 48% 20%;
-    }
-
-    /* --- АНИМАЦИИ --- */
-    @keyframes breathe {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.018); }
-    }
-    @keyframes moveStaff {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-1.5deg); }
-    }
-    @keyframes moveSword {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(1.5deg); }
-    }
-    @keyframes nodHead {
-      0%, 100% { transform: rotate(0deg) translateY(0); }
-      50% { transform: rotate(2deg) translateY(-1px); }
-    }
-    @keyframes auraGlow {
-      0%, 100% { box-shadow: 0 0 15px #d4af37; }
-      50% { box-shadow: 0 0 35px #ffae00; }
-    }
+    @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.018); } }
+    @keyframes moveStaff { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-1.5deg); } }
+    @keyframes moveSword { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(1.5deg); } }
+    @keyframes nodHead { 0%, 100% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(2deg) translateY(-1px); } }
+    @keyframes auraGlow { 0%, 100% { box-shadow: 0 0 15px #d4af37; } 50% { box-shadow: 0 0 35px #ffae00; } }
 
     #part-body.found { animation: breathe 4s infinite ease-in-out; }
     #part-staff.found { animation: moveStaff 3.2s infinite ease-in-out; }
     #part-sword.found { animation: moveSword 3.6s infinite ease-in-out; }
     #part-head.found { animation: nodHead 2.8s infinite ease-in-out; }
 
-    .stage.complete {
-      animation: auraGlow 3s infinite ease-in-out;
-      border-color: #d4af37;
-    }
+    .stage.complete { animation: auraGlow 3s infinite ease-in-out; border-color: #d4af37; }
 
-    /* Тестовая панель (удалить перед запуском) */
-    .test-controls {
-      margin-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
+    #liho-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(10, 0, 0, 0.94);
+      z-index: 999;
+      flex-direction: column;
       justify-content: center;
-      gap: 6px;
-      max-width: 380px;
-    }
-    .test-controls button {
-      background: #23232e;
-      color: #fff;
-      border: 1px solid #444;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-    .test-controls button:active {
-      background: #d4af37;
-      color: #000;
+      align-items: center;
+      padding: 20px;
+      animation: fadeIn 0.3s ease;
     }
 
-    /* Историческая справка */
+    #liho-eye {
+      font-size: 90px;
+      cursor: pointer;
+      transition: transform 0.1s;
+      filter: drop-shadow(0 0 20px #ff2a2a);
+      margin: 15px 0;
+    }
+    #liho-eye:active { transform: scale(0.85); }
+
+    .liho-title { color: #ff4444; font-size: 1.5rem; font-weight: bold; margin: 0; }
+    .liho-desc { color: #ddd; font-size: 1rem; max-width: 320px; margin: 10px 0; }
+    .liho-timer { color: #ffae00; font-size: 1.3rem; font-weight: bold; }
+
     #lore-modal {
       display: none;
       background: #1c1b22;
@@ -182,24 +121,11 @@
       text-align: left;
       animation: fadeIn 0.6s ease;
     }
-    #lore-modal h2 {
-      color: #d4af37;
-      margin-top: 0;
-      font-size: 1.15rem;
-    }
-    #lore-modal p {
-      line-height: 1.45;
-      font-size: 0.9rem;
-      color: #e0e0e0;
-      margin-bottom: 10px;
-    }
-    #lore-modal p:last-child {
-      margin-bottom: 0;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    #lore-modal h2 { color: #d4af37; margin-top: 0; font-size: 1.15rem; }
+    #lore-modal p { line-height: 1.45; font-size: 0.9rem; color: #e0e0e0; margin-bottom: 10px; }
+    #lore-modal p:last-child { margin-bottom: 0; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
 <body>
@@ -208,7 +134,6 @@
   <div id="msg">Сканируйте QR-коды на площадке</div>
   <div class="status-bar" id="counter">Собрано частей: 0 из 5</div>
 
-  <!-- Вертикальная сцена -->
   <div class="stage" id="stage">
     <div class="zoom-box">
       <img src="koschei.png" class="part" id="part-legs" alt="Сапоги">
@@ -219,17 +144,13 @@
     </div>
   </div>
 
-  <!-- Панель для проверки работы (удалить перед стартом) -->
-  <!-- <div class="test-controls">
-    <button onclick="unlock('legs')">+ Сапоги</button>
-    <button onclick="unlock('body')">+ Шуба</button>
-    <button onclick="unlock('staff')">+ Посох</button>
-    <button onclick="unlock('sword')">+ Меч</button>
-    <button onclick="unlock('head')">+ Голова</button>
-    <button onclick="resetQuest()" style="border-color:#a33;">Сброс</button>
-  </div> -->
+  <div id="liho-overlay">
+    <p class="liho-title">👁️ ЛИХО ОДНОГЛАЗОЕ!</p>
+    <p class="liho-desc">Ты разбудил Лихо! Быстро ткни ему в глаз <b>10 раз</b>, пока оно не утащило часть Кощея!</p>
+    <div id="liho-eye" onclick="tapLiho()">👁️</div>
+    <div class="liho-timer" id="liho-status">Осталось: 10 ударов | 5.0 сек</div>
+  </div>
 
-  <!-- Историческая справка -->
   <div id="lore-modal">
     <h2>Кем Кощей был на самом деле?</h2>
     <p>Вы собрали истинный облик! Вопреки советским фильмам, в русских былинах Кощей — <b>вовсе не тощий скелет</b>.</p>
@@ -237,7 +158,6 @@
     <p><b>2. Откуда имя:</b> Древнерусское слово <i>«кощь»</i> означало «пленник» или «сухой» — в значении жилистый, закаленный в походах воин без лишнего жира.</p>
     <p><b>3. Почему «Бессмертный»:</b> Его жизнь спрятана вовне (в игле). В фольклоре это древний мотив «внешней души» могущественного правителя.</p>
   </div>
-
   <script>
     const parts = ['legs', 'body', 'staff', 'sword', 'head'];
     const partNames = {
@@ -248,13 +168,24 @@
       head: 'Лик и царский венец'
     };
 
-    let found = JSON.parse(localStorage.getItem('koschei_parts_v2')) || [];
+    let found = [];
+    try {
+      found = JSON.parse(localStorage.getItem('koschei_parts_v2')) || [];
+    } catch (e) {
+      found = [];
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem('koschei_parts_v2', JSON.stringify(found));
+      } catch (e) {}
+    }
 
     function unlock(partId) {
       if (!parts.includes(partId)) return;
       if (!found.includes(partId)) {
         found.push(partId);
-        localStorage.setItem('koschei_parts_v2', JSON.stringify(found));
+        saveProgress();
         document.getElementById('msg').innerText = `Найдено: ${partNames[partId]}!`;
       } else {
         document.getElementById('msg').innerText = `Эта часть уже оживлена!`;
@@ -262,13 +193,87 @@
       render();
     }
 
-    function resetQuest() {
-      localStorage.removeItem('koschei_parts_v2');
-      found = [];
-      document.getElementById('msg').innerText = 'Прогресс сброшен';
-      document.getElementById('lore-modal').style.display = 'none';
-      document.getElementById('stage').classList.remove('complete');
+    let tapsLeft = 10;
+    let timeLeft = 5.0;
+    let lihoInterval = null;
+
+    function triggerLiho() {
+      if (found.length === 0) {
+        document.getElementById('msg').innerText = '👁️ Лихо прищурилось: «С тебя и взять-то нечего!»';
+        render();
+        return;
+      }
+      if (found.length === parts.length) {
+        document.getElementById('msg').innerText = '👁️ Лихо испугалось могущества Кощея и сбежало!';
+        render();
+        return;
+      }
+
+      tapsLeft = 10;
+      timeLeft = 5.0;
+      document.getElementById('liho-overlay').style.display = 'flex';
+      updateLihoUI();
+
+      lihoInterval = setInterval(() => {
+        timeLeft -= 0.1;
+        if (timeLeft <= 0) {
+          clearInterval(lihoInterval);
+          failLiho();
+        } else {
+          updateLihoUI();
+        }
+      }, 100);
+    }
+
+    function tapLiho() {
+      if (tapsLeft <= 0) return;
+      tapsLeft--;
+      if (navigator.vibrate) navigator.vibrate(40);
+      
+      if (tapsLeft === 0) {
+        clearInterval(lihoInterval);
+        document.getElementById('liho-overlay').style.display = 'none';
+        document.getElementById('msg').innerText = '⚔️ Вы отбились от Лиха! Все части целы.';
+        render();
+      } else {
+        updateLihoUI();
+      }
+    }
+
+    function failLiho() {
+      document.getElementById('liho-overlay').style.display = 'none';
+      if (found.length > 0) {
+        const stolenPart = found.pop();
+        saveProgress();
+        document.getElementById('msg').innerText = `😱 Лихо утащило: ${partNames[stolenPart]}!`;
+      }
       render();
+    }
+
+    function updateLihoUI() {
+      document.getElementById('liho-status').innerText = `Осталось: ${tapsLeft} ударов | ${Math.max(0, timeLeft).toFixed(1)} сек`;
+    }
+
+    function triggerLeshy() {
+      document.getElementById('msg').innerText = '🌲 Леший хохочет: «Заблудился? Вот тебе мир шиворот-навыворот!»';
+      const stage = document.getElementById('stage');
+      stage.style.transform = 'rotate(180deg)';
+      render();
+      setTimeout(() => {
+        stage.style.transform = 'rotate(0deg)';
+        document.getElementById('msg').innerText = 'Леший ушел в чащу. Ищите дальше!';
+      }, 8000);
+    }
+
+    function triggerKikimora() {
+      document.getElementById('msg').innerText = '🐸 Кикимора забрызгала экран болотной тиной!';
+      const stage = document.getElementById('stage');
+      stage.style.filter = 'blur(8px) hue-rotate(90deg)';
+      render();
+      setTimeout(() => {
+        stage.style.filter = 'none';
+        document.getElementById('msg').innerText = 'Тина сползла! Путь свободен.';
+      }, 6000);
     }
 
     function render() {
@@ -288,17 +293,30 @@
         document.getElementById('stage').classList.add('complete');
         const modal = document.getElementById('lore-modal');
         modal.style.display = 'block';
-        // Плавная прокрутка к исторической справке при завершении квеста
         setTimeout(() => {
           modal.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }, 400);
+      } else {
+        document.getElementById('stage').classList.remove('complete');
+        document.getElementById('lore-modal').style.display = 'none';
       }
     }
 
     const params = new URLSearchParams(window.location.search);
     const currentPart = params.get('part');
+
     if (currentPart) {
-      unlock(currentPart);
+      window.history.replaceState({}, document.title, window.location.pathname);
+      
+      if (currentPart === 'liho') {
+        triggerLiho();
+      } else if (currentPart === 'leshy') {
+        triggerLeshy();
+      } else if (currentPart === 'kikimora') {
+        triggerKikimora();
+      } else {
+        unlock(currentPart);
+      }
     } else {
       render();
     }
